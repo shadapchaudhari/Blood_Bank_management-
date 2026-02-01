@@ -99,7 +99,6 @@ $recentRequests = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         .actions {
             margin-top: 25px;
         }
-
         .actions .btn {
             display: inline-block;
             margin-right: 10px;
@@ -111,7 +110,6 @@ $recentRequests = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             font-weight: 600;
             transition: 0.3s;
         }
-
         .actions .btn:hover {
             background: #e6003e;
         }
@@ -139,7 +137,6 @@ $recentRequests = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
             <p><?= $totalRequests ?></p>
         </div>
     </div>
-
     <!-- BLOOD STOCK -->
     <div class="card">
         <h3>Available Blood Stock</h3>

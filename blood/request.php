@@ -108,6 +108,5 @@ if (isset($_POST['request_blood'])) {
 
     <a href="../dashboard/user.php" class="back-btn">⬅ Back to Dashboard</a>
 </div>
-
 </body>
 </html>
