@@ -58,8 +58,6 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
         </a>
 
     </div>
-
 </div>
-
 </body>
 </html>
