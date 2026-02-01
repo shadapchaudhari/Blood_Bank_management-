@@ -109,11 +109,9 @@ if (!$payment) {
         <p><strong>Payment Status:</strong> <?= ucfirst($payment['payment_status']) ?></p>
         <p><strong>Request Status:</strong> <?= ucfirst($request['status']) ?></p>
         <p><strong>Payment Date:</strong> <?= date("d M Y H:i", strtotime($payment['created_at'])) ?></p>
-
         <a href="invoice.php?request_id=<?= $request_id ?>" class="invoice-btn">
             ⬇ Download Invoice
         </a>
-
         <a href="../dashboard/user.php" class="back-btn">
             ⬅ Back to Dashboard
         </a>
