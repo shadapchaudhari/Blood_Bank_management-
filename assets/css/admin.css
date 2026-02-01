@@ -1,0 +1,134 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    color: #fff;
+}
+
+.admin-container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.admin-header h2 {
+    font-size: 30px;
+    font-weight: 600;
+    color: #ff4d6d; /* fallback color */
+
+    background: linear-gradient(90deg, #ff4d6d, #ffd166);
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.admin-header .logout-btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #ff4d6d;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.admin-header .logout-btn:hover {
+    background: #ff2f55;
+}
+
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+
+.admin-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    transition: all 0.35s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    color:rgb(189, 185, 185);
+}
+
+.admin-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.15),
+        transparent
+    );
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.admin-card:hover::before {
+    opacity: 1;
+}
+
+.admin-card:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+
+.admin-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.admin-card p {
+    font-size: 14px;
+    opacity: 0.85;
+    line-height: 1.6;
+}
+
+
+.admin-card a {
+    position: absolute;
+    inset: 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+
+@media (max-width: 600px) {
+    .admin-header h2 {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

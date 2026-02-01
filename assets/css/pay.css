@@ -1,0 +1,68 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617, #1e40af, #2563eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+.pay-container {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.pay-container h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+
+.summary-box {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.summary-box p {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg,#06d6a0,#00b4d8);
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    color: #000;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.pay-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.secure-text {
+    margin-top: 15px;
+    font-size: 13px;
+    opacity: 0.8;
+}

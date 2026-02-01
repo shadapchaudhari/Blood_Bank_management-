@@ -1,0 +1,202 @@
+/* ===============================
+   RESET & BASE
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617, #0f172a, #020617);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    color: #fff;
+}
+
+/* ===============================
+   TABLE CONTAINER
+================================ */
+.table-container {
+    width: 100%;
+    max-width: 1100px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.table-container h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #ff4d6d, #ffd166);
+
+    /* Standard (prevents editor error) */
+    background-clip: text;
+    color: transparent;
+
+    /* WebKit (for Chrome, Edge, Safari) */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* ===============================
+   TABLE
+================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+/* ===============================
+   TABLE HEADER
+================================ */
+thead {
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+}
+
+thead th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===============================
+   TABLE BODY
+================================ */
+tbody tr {
+    background: rgba(255, 255, 255, 0.04);
+    transition: background 0.3s ease;
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ===============================
+   STATUS BADGES
+================================ */
+.status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+/* Pending */
+.status-pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+}
+
+/* Approved */
+.status-approved {
+    background: rgba(40, 167, 69, 0.25);
+    color: #28a745;
+}
+
+/* Rejected */
+.status-rejected {
+    background: rgba(220, 53, 69, 0.25);
+    color: #dc3545;
+}
+
+/* ===============================
+   EMPTY MESSAGE
+================================ */
+.empty-msg {
+    text-align: center;
+    margin: 30px 0;
+    font-size: 15px;
+    opacity: 0.85;
+}
+
+/* ===============================
+   BACK BUTTON
+================================ */
+.back-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+    table {
+        font-size: 13px;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tbody tr {
+        display: block;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        padding: 12px;
+    }
+
+    tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: none;
+    }
+
+    tbody td::before {
+        content: attr(data-label);
+        font-weight: 500;
+        opacity: 0.7;
+    }
+}
+
+/* ===============================
+   ANIMATION
+================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

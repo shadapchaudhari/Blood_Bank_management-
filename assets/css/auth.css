@@ -1,0 +1,245 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ===== BODY BACKGROUND (UNCHANGED) ===== */
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        rgb(140, 30, 50),     /* dark crimson */
+        rgb(90, 40, 140),     /* royal purple */
+        rgb(200, 70, 70)      /* muted red */
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Gradient animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== AUTH BOX (MORE TRANSPARENT GLASS) ===== */
+.auth-box {
+    width: 380px;
+    padding: 32px;
+    border-radius: 20px;
+
+    /* 🔥 More transparent glass */
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.35),
+        inset 0 0 30px rgba(255,255,255,0.12);
+
+    animation: fadeUp 0.7s ease;
+}
+
+/* Entry animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== TITLE ===== */
+.auth-box h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 25px;
+
+    /* fallback */
+    color: #ffd1d1;
+
+    background: linear-gradient(90deg, #ff9aa2, #ff7a18);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ===== FORM GROUP ===== */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #f3f3f3;
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* ===== INPUTS (TRANSPARENT + DARK TINT) ===== */
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 12px;
+
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    outline: none;
+    font-size: 14px;
+
+    transition: all 0.35s ease;
+    backdrop-filter: blur(8px);
+}
+
+/* Placeholder */
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Hover */
+.form-group input:hover {
+    border-color: rgba(255, 122, 24, 0.8);
+}
+
+/* Focus */
+.form-group input:focus {
+    border-color: #ff7a18;
+    background: rgba(0, 0, 0, 0.45);
+    box-shadow:
+        0 0 0 3px rgba(255, 122, 24, 0.35),
+        0 10px 25px rgba(0,0,0,0.4);
+    transform: translateY(-1px);
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #ff4d6d, #ff7a18);
+    color: #fff;
+
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: all 0.35s ease;
+    letter-spacing: 0.3px;
+}
+
+/* Hover */
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 35px rgba(255, 77, 109, 0.6);
+}
+
+/* Active */
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* ===== LINKS ===== */
+.auth-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #f1f1f1;
+}
+
+.auth-link a {
+    color: #ff9aa2;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.auth-link a:hover {
+    color: #ff7a18;
+}
+
+/* ===== ALERTS ===== */
+.error {
+    background: rgba(255, 0, 0, 0.2);
+    color: #ffd1d1;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 14px;
+    animation: shake 0.4s ease;
+}
+
+.success {
+    background: rgba(0, 255, 150, 0.2);
+    color: #b6ffe3;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Error shake */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+}
+
+/* ================================
+   MOBILE RESPONSIVE
+   ================================ */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .auth-box {
+        width: 100%;
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+
+    .auth-box h2 {
+        font-size: 22px;
+    }
+
+    .form-group input {
+        font-size: 15px;
+        padding: 14px;
+    }
+
+    .btn {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .auth-link {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 768px) {
+    .auth-box {
+        width: 90%;
+        max-width: 420px;
+    }
+}
